@@ -73,7 +73,7 @@ type Record struct {
 	RecordType       RecordType `json:"type"`
 	TTL              int        `json:"ttl,string"`
 	IsActive         APIBool    `json:"status"`
-	GeoDNSLocationID int        `json:"geodns-location,omitempty"`
+	GeoDNSLocationID int        `json:"geodns-location,string,omitempty"`
 
 	// Shared field between SRV and MX
 	Priority uint16 `json:"priority,string,omitempty"`
@@ -516,6 +516,10 @@ func (rec Record) AsParams() HTTPParams {
 		"record":      rec.Record,
 		"record-type": rec.RecordType,
 		"ttl":         rec.TTL,
+	}
+
+	if rec.GeoDNSLocationID != 0 {
+		params["geodns-location"] = rec.GeoDNSLocationID
 	}
 
 	switch rec.RecordType {
