@@ -518,6 +518,10 @@ func (rec Record) AsParams() HTTPParams {
 		"ttl":         rec.TTL,
 	}
 
+	if rec.GeoDNSLocationID != 0 {
+		params["geodns-location"] = rec.GeoDNSLocationID
+	}
+
 	switch rec.RecordType {
 	case RecordTypeMX:
 		params["priority"] = rec.Priority
