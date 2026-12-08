@@ -73,7 +73,7 @@ type Record struct {
 	RecordType       RecordType `json:"type"`
 	TTL              int        `json:"ttl,string"`
 	IsActive         APIBool    `json:"status"`
-	GeoDNSLocationID int        `json:"geodns-location,omitempty"`
+	GeoDNSLocationID int        `json:"geodns-location,string,omitempty"`
 
 	// Shared field between SRV and MX
 	Priority uint16 `json:"priority,string,omitempty"`
